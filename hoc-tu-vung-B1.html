@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Học Từ Vựng B1 · Hộp Thẻ Từ VSTEP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper: #F6F1E6;
+  --paper-card: #FFFDF8;
+  --ink: #24261F;
+  --ink-soft: #5B5A4F;
+  --line: #DDD5C2;
+  --correct: #3F7A4E;
+  --correct-bg: #E6F1E5;
+  --wrong: #B0413E;
+  --wrong-bg: #FBE9E7;
+
+  --c-travel: #2F6F8F;
+  --c-education: #6B4C8A;
+  --c-work: #B07C1F;
+  --c-health: #B0413E;
+  --c-family: #C1652F;
+  --c-environment: #3F7A4E;
+  --c-society: #3B4C7A;
+}
+
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:
+    radial-gradient(circle at 10% 0%, rgba(0,0,0,0.02), transparent 40%),
+    var(--paper);
+  color:var(--ink);
+  font-family:'Inter',sans-serif;
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+}
+
+kbd{
+  font-family:'IBM Plex Mono',monospace;
+  background:var(--ink);
+  color:var(--paper);
+  border-radius:4px;
+  padding:1px 6px;
+  font-size:0.85em;
+}
+
+.board{
+  max-width:900px;
+  margin:0 auto;
+  padding:0 20px 60px;
+}
+
+/* ---------- HEADER ---------- */
+.masthead{
+  padding:28px 0 18px;
+  border-bottom:2px solid var(--ink);
+  margin-bottom:34px;
+}
+.masthead-inner{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:8px;
+}
+.brand-mark{
+  font-family:'Fraunces',serif;
+  font-weight:700;
+  font-size:28px;
+  letter-spacing:0.5px;
+  margin-right:10px;
+}
+.brand-sub{
+  font-size:14px;
+  color:var(--ink-soft);
+  font-style:italic;
+  font-family:'Fraunces',serif;
+}
+.brand-tally{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:12px;
+  color:var(--ink-soft);
+  border:1px solid var(--line);
+  padding:4px 10px;
+  border-radius:20px;
+  background:var(--paper-card);
+}
+
+.screen.hidden{display:none;}
+
+/* ---------- TOPIC SELECT ---------- */
+.intro h1{
+  font-family:'Fraunces',serif;
+  font-size:clamp(28px,4vw,40px);
+  font-weight:600;
+  margin:0 0 10px;
+}
+.intro p{
+  color:var(--ink-soft);
+  max-width:60ch;
+  line-height:1.55;
+  margin:0 0 34px;
+}
+
+.tab-box{
+  display:flex;
+  flex-direction:column;
+  gap:0;
+  border:2px solid var(--ink);
+  border-radius:14px;
+  overflow:hidden;
+  background:var(--paper-card);
+  box-shadow:0 18px 40px -24px rgba(36,38,31,0.45);
+}
+
+.tab-item{
+  --accent: var(--ink);
+  display:flex;
+  align-items:center;
+  gap:18px;
+  padding:18px 22px;
+  border-bottom:1px solid var(--line);
+  cursor:pointer;
+  background:var(--paper-card);
+  position:relative;
+  transition:transform 0.18s ease, background 0.18s ease;
+  text-align:left;
+  width:100%;
+  font:inherit;
+  color:inherit;
+}
+.tab-item:last-child{border-bottom:none;}
+.tab-item::before{
+  content:"";
+  position:absolute;
+  left:0; top:0; bottom:0;
+  width:8px;
+  background:var(--accent);
+}
+.tab-item:hover{
+  background:#FBF8F0;
+  transform:translateX(6px);
+}
+.tab-index{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:13px;
+  color:var(--accent);
+  border:1.5px solid var(--accent);
+  border-radius:50%;
+  width:34px;
+  height:34px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+}
+.tab-texts{flex:1;}
+.tab-name{
+  font-family:'Fraunces',serif;
+  font-weight:600;
+  font-size:19px;
+}
+.tab-count{
+  font-size:13px;
+  color:var(--ink-soft);
+  margin-top:2px;
+}
+.tab-arrow{
+  font-size:20px;
+  color:var(--accent);
+  transform:translateX(0);
+  transition:transform 0.18s ease;
+}
+.tab-item:hover .tab-arrow{transform:translateX(4px);}
+
+/* ---------- QUIZ ---------- */
+.quiz-topbar{
+  display:flex;
+  align-items:center;
+  gap:18px;
+  margin-bottom:22px;
+  flex-wrap:wrap;
+}
+.btn-ghost{
+  background:transparent;
+  border:1.5px solid var(--ink);
+  color:var(--ink);
+  padding:9px 16px;
+  border-radius:24px;
+  font-family:'Inter',sans-serif;
+  font-weight:600;
+  font-size:13px;
+  cursor:pointer;
+  transition:background 0.15s ease;
+  white-space:nowrap;
+}
+.btn-ghost:hover{background:var(--ink);color:var(--paper);}
+
+.progress-wrap{flex:1;min-width:160px;}
+.progress-label{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:12px;
+  color:var(--ink-soft);
+  margin-bottom:6px;
+}
+.progress-track{
+  height:8px;
+  background:var(--line);
+  border-radius:6px;
+  overflow:hidden;
+}
+.progress-fill{
+  height:100%;
+  width:0%;
+  background:var(--topic-accent, var(--ink));
+  transition:width 0.35s ease;
+}
+.score-chip{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:13px;
+  background:var(--ink);
+  color:var(--paper);
+  padding:8px 14px;
+  border-radius:20px;
+  white-space:nowrap;
+}
+
+.card-stage{
+  display:flex;
+  justify-content:center;
+}
+.index-card{
+  position:relative;
+  width:100%;
+  max-width:620px;
+  background:var(--paper-card);
+  border:2px solid var(--ink);
+  border-radius:16px;
+  padding:38px 34px 30px;
+  box-shadow:0 24px 50px -28px rgba(36,38,31,0.5);
+  animation:cardIn 0.28s ease;
+}
+@keyframes cardIn{
+  from{opacity:0; transform:translateY(10px) scale(0.99);}
+  to{opacity:1; transform:translateY(0) scale(1);}
+}
+.card-holes{
+  position:absolute;
+  top:16px; left:50%;
+  transform:translateX(-50%);
+  display:flex;
+  gap:14px;
+}
+.card-holes span{
+  width:10px;height:10px;
+  border-radius:50%;
+  background:var(--paper);
+  border:1.5px solid var(--line);
+}
+.card-topic-tag{
+  display:inline-block;
+  font-family:'IBM Plex Mono',monospace;
+  font-size:11px;
+  letter-spacing:0.06em;
+  text-transform:uppercase;
+  color:#fff;
+  background:var(--topic-accent, var(--ink));
+  padding:4px 10px;
+  border-radius:5px;
+  margin:14px auto 18px;
+}
+.card-word{
+  font-family:'Fraunces',serif;
+  font-weight:700;
+  font-size:clamp(30px,5vw,42px);
+  line-height:1.1;
+  margin-bottom:6px;
+}
+.card-ipa{
+  font-family:'IBM Plex Mono',monospace;
+  color:var(--ink-soft);
+  font-size:16px;
+  margin-bottom:22px;
+}
+.instruction{
+  font-size:13px;
+  color:var(--ink-soft);
+  margin-bottom:14px;
+  font-style:italic;
+}
+
+.options{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  margin-bottom:22px;
+}
+.option{
+  display:flex;
+  align-items:flex-start;
+  gap:12px;
+  border:1.5px solid var(--line);
+  border-radius:12px;
+  padding:13px 16px;
+  cursor:pointer;
+  transition:border-color 0.15s ease, background 0.15s ease, transform 0.1s ease;
+  background:var(--paper-card);
+}
+.option:hover{border-color:var(--topic-accent, var(--ink));}
+.option.selected{
+  border-color:var(--topic-accent, var(--ink));
+  background:#FBF8F0;
+}
+.option-key{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:12px;
+  color:var(--ink-soft);
+  border:1.5px solid var(--line);
+  border-radius:6px;
+  width:24px;height:24px;
+  flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  margin-top:1px;
+}
+.option.selected .option-key{
+  background:var(--topic-accent, var(--ink));
+  color:#fff;
+  border-color:var(--topic-accent, var(--ink));
+}
+.option-text{font-size:15px;line-height:1.4;}
+
+.option.reveal-correct{
+  border-color:var(--correct);
+  background:var(--correct-bg);
+}
+.option.reveal-correct .option-key{
+  background:var(--correct);
+  border-color:var(--correct);
+  color:#fff;
+}
+.option.reveal-wrong{
+  border-color:var(--wrong);
+  background:var(--wrong-bg);
+}
+.option.reveal-wrong .option-key{
+  background:var(--wrong);
+  border-color:var(--wrong);
+  color:#fff;
+}
+.option.locked{cursor:default;}
+
+.feedback{margin-bottom:20px;}
+.feedback.hidden{display:none;}
+.feedback-headline{
+  font-family:'Fraunces',serif;
+  font-weight:600;
+  font-size:19px;
+  margin-bottom:12px;
+}
+.feedback-headline.good{color:var(--correct);}
+.feedback-headline.bad{color:var(--wrong);}
+.example-box{
+  border-left:3px solid var(--topic-accent, var(--ink));
+  padding:10px 16px;
+  background:#FBF8F0;
+  border-radius:0 8px 8px 0;
+}
+.example-label{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:0.06em;
+  color:var(--ink-soft);
+  margin-bottom:4px;
+}
+.example-text{font-size:15px;line-height:1.5;}
+.example-text mark{
+  background:none;
+  color:var(--topic-accent, var(--ink));
+  font-weight:700;
+}
+
+.card-actions{display:flex;justify-content:flex-end;}
+.btn-primary{
+  background:var(--topic-accent, var(--ink));
+  color:#fff;
+  border:none;
+  padding:12px 26px;
+  border-radius:24px;
+  font-family:'Inter',sans-serif;
+  font-weight:700;
+  font-size:14px;
+  cursor:pointer;
+  transition:transform 0.12s ease, opacity 0.12s ease;
+}
+.btn-primary:hover{transform:translateY(-1px);}
+.btn-primary:active{transform:translateY(0);}
+.btn-primary:disabled{opacity:0.45;cursor:default;}
+
+/* ---------- RESULTS ---------- */
+.screen-results{
+  display:flex;
+  justify-content:center;
+  padding-top:20px;
+}
+.results-card{
+  text-align:center;
+  background:var(--paper-card);
+  border:2px solid var(--ink);
+  border-radius:18px;
+  padding:48px 40px;
+  max-width:480px;
+  width:100%;
+  box-shadow:0 24px 50px -28px rgba(36,38,31,0.5);
+}
+.results-topic{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:12px;
+  text-transform:uppercase;
+  letter-spacing:0.08em;
+  color:var(--ink-soft);
+  margin-bottom:14px;
+}
+.results-score{
+  font-family:'Fraunces',serif;
+  font-weight:700;
+  font-size:56px;
+  margin-bottom:6px;
+}
+.results-caption{
+  color:var(--ink-soft);
+  margin-bottom:30px;
+}
+.results-actions{
+  display:flex;
+  gap:12px;
+  justify-content:center;
+  flex-wrap:wrap;
+}
+
+@media (max-width:640px){
+  .index-card{padding:30px 20px 24px;}
+  .quiz-topbar{gap:10px;}
+  .results-card{padding:36px 24px;}
+}
+
+</style>
+</head>
+<body>
+
+<div class="board">
+
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="brand">
+        <span class="brand-mark">VSTEP</span>
+        <span class="brand-sub">Hộp thẻ từ vựng B1</span>
+      </div>
+      <div class="brand-tally" id="global-tally">410 từ · 7 chủ đề</div>
+    </div>
+  </header>
+
+  <!-- SCREEN 1: TOPIC SELECT -->
+  <section id="screen-topics" class="screen screen-topics">
+    <div class="intro">
+      <h1>Chọn một ngăn để bắt đầu</h1>
+      <p>Mỗi chủ đề là một ngăn thẻ riêng. Xem nghĩa, chọn đáp án đúng &mdash; có thể là 1 hoặc 2 đáp án &mdash; rồi nhấn <kbd>Enter</kbd> để nộp.</p>
+    </div>
+    <div class="tab-box" id="tab-box"></div>
+  </section>
+
+  <!-- SCREEN 2: QUIZ -->
+  <section id="screen-quiz" class="screen screen-quiz hidden">
+    <div class="quiz-topbar">
+      <button class="btn-ghost" id="btn-back">&larr; Đổi chủ đề</button>
+      <div class="progress-wrap">
+        <div class="progress-label" id="progress-label">Thẻ 1 / 20</div>
+        <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+      </div>
+      <div class="score-chip" id="score-chip">0 / 0 đúng</div>
+    </div>
+
+    <div class="card-stage">
+      <div class="index-card" id="index-card">
+        <div class="card-holes"><span></span><span></span><span></span></div>
+        <div class="card-topic-tag" id="card-topic-tag">Chủ đề</div>
+        <div class="card-word" id="card-word">Word</div>
+        <div class="card-ipa" id="card-ipa">/aɪ.piː.eɪ/</div>
+
+        <div class="instruction" id="instruction">Chọn nghĩa đúng &middot; có thể có 1 hoặc 2 đáp án</div>
+
+        <div class="options" id="options"></div>
+
+        <div class="feedback hidden" id="feedback">
+          <div class="feedback-headline" id="feedback-headline"></div>
+          <div class="example-box">
+            <div class="example-label">Ví dụ</div>
+            <div class="example-text" id="example-text"></div>
+          </div>
+        </div>
+
+        <div class="card-actions">
+          <button class="btn-primary" id="btn-action">Kiểm tra (Enter)</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREEN 3: RESULTS -->
+  <section id="screen-results" class="screen screen-results hidden">
+    <div class="results-card">
+      <div class="results-topic" id="results-topic">Du lịch (Travel)</div>
+      <div class="results-score" id="results-score">18/20</div>
+      <div class="results-caption" id="results-caption">Rất tốt!</div>
+      <div class="results-actions">
+        <button class="btn-primary" id="btn-retry">Học lại chủ đề này</button>
+        <button class="btn-ghost" id="btn-choose-other">Chọn chủ đề khác</button>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script id="vocab-data" type="application/json">[{"name": "Du lịch (Travel)", "words": [{"w": "Travel", "ipa": "/ˈtrævəl/", "m": "Du lịch", "ex": "I love to travel to different countries during the summer."}, {"w": "Tourist", "ipa": "/ˈtʊrɪst/", "m": "Du khách", "ex": "Many tourists visit this city every year."}, {"w": "Destination", "ipa": "/ˌdestɪˈneɪʃən/", "m": "Điểm đến", "ex": "Our next destination is the Grand Canyon."}, {"w": "Hotel", "ipa": "/həʊˈtel/", "m": "Khách sạn", "ex": "We booked a room in a five-star hotel by the beach."}, {"w": "Resort", "ipa": "/rɪˈzɔːrt/", "m": "Khu nghi dưỡng", "ex": "The family is staying at a luxury resort by the sea."}, {"w": "Flight", "ipa": "/flaɪt/", "m": "Chuyên bay", "ex": "Our flight to New York was delayed by two hours."}, {"w": "Airport", "ipa": "/ˈerˌpɔːrt/", "m": "Sân bay", "ex": "We arrived at the airport two hours before our flight."}, {"w": "Passport", "ipa": "/ˈpæspɔːrt/", "m": "Hộ chiếu", "ex": "Don't forget to bring your passport when you go abroad."}, {"w": "Visa", "ipa": "/ˈviːzə/", "m": "Thị thực (visa)", "ex": "She applied for a tourist visa to visit Canada."}, {"w": "Ticket", "ipa": "/ˈtɪkɪt/", "m": "Vé", "ex": "I bought a train ticket to London for tomorrow."}, {"w": "Reservation", "ipa": "/ˌrezəˈveɪʃən/", "m": "Đặt chỗ", "ex": "We made a reservation at a hotel near the city center."}, {"w": "Accommodation", "ipa": "/əˌkɒməˈdeɪʃən/", "m": "Chỗ ở (nhà, khách sạn...)", "ex": "Finding affordable accommodation was difficult during the festival."}, {"w": "Currency", "ipa": "/ˈkɜːrənsi/", "m": "Tiền tệ", "ex": "You should exchange your money for localcurrency at the bank."}, {"w": "Map", "ipa": "/mæp/", "m": "Bản đồ", "ex": "He marked all the tourist spots on the map."}, {"w": "Guidebook", "ipa": "/ˈgaɪdˌbʊk/", "m": "Sách hướng dẫn du lịch", "ex": "The guidebook includes a map and useful travel tips."}, {"w": "Journey", "ipa": "/ˈdʒɜːrni/", "m": "Hành trình, chuyển đi", "ex": "The road trip from our town to the mountains was a long journey."}, {"w": "Trip", "ipa": "/trɪp/", "m": "Chuyến đi", "ex": "We are planning a trip to the countryside next month."}, {"w": "Explore", "ipa": "/ɪkˈsplɔːr/", "m": "Khám phá", "ex": "We want to explore the old city on foot."}, {"w": "Adventure", "ipa": "/ədˈventʃər/", "m": "Phiêu lưu", "ex": "They went on an adventure through the jungle."}, {"w": "Beach", "ipa": "/biːtʃ/", "m": "Bãi biển", "ex": "The children built sandcastles on the beach."}, {"w": "Mountain", "ipa": "/ˈmaʊntən/", "m": "Núi", "ex": "We hiked up the mountain to see the sunrise."}, {"w": "Culture", "ipa": "/ˈkʌltʃər/", "m": "Văn hóa", "ex": "Traveling helps you learn about the culture of different countries."}, {"w": "Tradition", "ipa": "/trəˈdɪʃən/", "m": "Truyền thống", "ex": "During the festival, we experienced the local tradition of dragon dancing."}, {"w": "Sightseeing", "ipa": "/ˈsaɪtˌsiːɪŋ/", "m": "Tham quan, ngắm cảnh", "ex": "We spent the day sightseeing and taking photos of monuments."}, {"w": "Souvenir", "ipa": "/ˌsuːvəˈnɪər/", "m": "Quà lưu niệm", "ex": "She bought a small souvenir to remember her trip."}, {"w": "Hike", "ipa": "/haɪk/", "m": "Đi bộ đường dài", "ex": "They went on a hike in the forest yesterday."}, {"w": "Cruise", "ipa": "/kruːz/", "m": "Du thuyền; đi du thuyền", "ex": "We took a cruise to explore the islands."}, {"w": "Backpack", "ipa": "/ˈbækˌpæk/", "m": "Ba lô; đi du lịch bụi", "ex": "I carry a water bottle and camera in my backpack."}, {"w": "Guide", "ipa": "/gaɪd/", "m": "Hướng dẫn viên; hướng dẫn", "ex": "Our tour guide showed us around the old castle."}, {"w": "Tour guide", "ipa": "/tʊə(r) gaɪd/", "m": "Hướng dẫn viên du lịch", "ex": "The tour guide explained everything clearly to the tourists."}, {"w": "City tour", "ipa": "/ˈsɪti tʊr/", "m": "Tour tham quan thành phố", "ex": "We went on a city tour to see all the main attractions."}, {"w": "Travel agency", "ipa": "/ˈtrævəl ˈeɪdʒənsi/", "m": "Đại lý du lịch", "ex": "You can book flights and hotels at a travel agency."}, {"w": "Abroad", "ipa": "/əˈbrɔːd/", "m": "Ở nước ngoài", "ex": "My dream is to study abroad in the future."}, {"w": "Arrive (at/in)", "ipa": "/əˈraɪv/", "m": "Đến (một nơi nào)", "ex": "We will arrive at the hotel around 7 PM."}, {"w": "Backpacker", "ipa": "/ˈbækpækər/", "m": "Du khách balô (“Tây balô”)", "ex": "A backpacker is exploring Asia with just a bag and a map."}, {"w": "Board (v)", "ipa": "/bɔːd/", "m": "Lên tàu, lên máy bay", "ex": "Passengers can board the plane 30 minutes before takeoff."}, {"w": "Bus stop", "ipa": "/ˈbʌs stop/", "m": "Trạm xe buýt", "ex": "Let's wait at the bus stop for the next bus."}, {"w": "By air/car/rail/sea", "ipa": "/baɪ/", "m": "Bằng máy bay/ô tô/ đường sắt/ đường biển", "ex": "They prefer traveling by rail because it's more scenic."}, {"w": "Check in", "ipa": "/ˌtʃek ˈɪn/", "m": "(Làm thủ tục) nhận phòng/nhận vé", "ex": "We will check in to the hotel as soon as we arrive."}, {"w": "Depart", "ipa": "/dɪˈpɑːt/", "m": "Khởi hành, rời đi", "ex": "The train will depart from platform 3 in ten minutes."}, {"w": "Double room", "ipa": "/ˈdʌbəl ruːm/", "m": "Phòng đôi", "ex": "We reserved a double room for two nights."}, {"w": "Ferry", "ipa": "/ˈferi/", "m": "Phà", "ex": "We took a ferry to cross the river to the island."}, {"w": "Holiday", "ipa": "/ˈhɒlədeɪ/", "m": "Kỳ nghị", "ex": "I'm going on holiday to the beach next week."}, {"w": "Luggage", "ipa": "/ˈlʌgɪdʒ/", "m": "Hành lý", "ex": "She packed her luggage the night before the flight."}, {"w": "On foot", "ipa": "/ɒn fʊt/", "m": "Đi bộ (bằng chân)", "ex": "The hotel is close, so we can go there on foot."}, {"w": "Take off", "ipa": "/ˌteɪk ˈɒf/", "m": "Cát cánh (máy bay)", "ex": "The plane will take off in about five minutes."}, {"w": "Tourism", "ipa": "/ˈtuərɪzəm/", "m": "Ngành du lịch", "ex": "Tourism is an important industry in this country."}, {"w": "Vehicle", "ipa": "/ˈviːɪkl/", "m": "Phương tiện (giao thông)", "ex": "Please park your vehicle in the designated area."}, {"w": "Inclusive tour", "ipa": "/ɪnˈkluːsɪv tʊr/", "m": "Tour trọn gói (bao gồm tất cả chi phí)", "ex": "They chose an inclusive tour that covers all meals and tickets."}, {"w": "One-way trip", "ipa": "/wʌn weɪtrɪp/", "m": "Chuyến đi một chiều", "ex": "He bought a one-way trip because he didn't know when he would return."}, {"w": "Round trip", "ipa": "/ˌraʊndˈtrɪp/", "m": "Chuyến đi khú hồi", "ex": "A round trip ticket to Rome was cheaper than two one-way tickets."}, {"w": "Departure", "ipa": "/dɪˈpaːrtfər/", "m": "Sự khởi hành", "ex": "The train's departure was delayed by 30 minutes."}, {"w": "Schedule", "ipa": "/ˈskedʒuːl/", "m": "Lịch trình, thời gian biểu", "ex": "The train schedule shows the last train is at 11 PM."}, {"w": "Baggage allowance", "ipa": "/ˈbæɡrɪdʒəˈlaʊəns/", "m": "Lượng hành lý cho phép", "ex": "Our baggage allowance is 20 kilograms per person on this flight."}, {"w": "Boarding pass", "ipa": "/ˈbɔːrdɪŋpæs/", "m": "Thẻ lên máy bay", "ex": "The airline staff checked my boarding pass before I got on the plane."}, {"w": "Deposit", "ipa": "/dɪˈpɒzɪt/", "m": "Tiền đặt cọc; đặt cọc", "ex": "You need to pay a deposit to reserve the tour package."}, {"w": "Expedition", "ipa": "/ˌekspəˈdɪʃən/", "m": "Cuộc thám hiểm", "ex": "The scientists went on an expedition to the Amazon rainforest."}, {"w": "Domestic travel", "ipa": "/dəˈmestɪkˈtrævəl/", "m": "Du lịch nội địa", "ex": "Domestic travel is popular during the national holidays."}, {"w": "High season", "ipa": "/haɪ ˈsiːzn/", "m": "Mùa cao điểm (du lịch)", "ex": "Hotel prices are higher during high season."}, {"w": "Low season", "ipa": "/loʊˈsiːzn/", "m": "Mùa vắng khách (dulịch)", "ex": "We got a discount because we traveled during the low season."}, {"w": "Itinerary", "ipa": "/aɪˈtɪnərəri/", "m": "Lịch trình (chuyến đi)", "ex": "Our tour guide gave us a detailed itinerary for the trip."}, {"w": "International tourist", "ipa": "/ˌɪntərˈnæʃnəlˈtʊrɪst/", "m": "Khách du lịch quốc tế", "ex": "The museum offers audio guides for international tourists."}, {"w": "Travel advisory", "ipa": "/ˈtrævəl ədˈvaɪzəri/", "m": "Thông báo/khuyến cáo du lịch", "ex": "The government issued a travel advisory due to the storm."}, {"w": "Traveler", "ipa": "/ˈtrævələr/", "m": "Người đi du lịch, lữ khách", "ex": "As a traveler, I enjoy meeting new people on my journeys."}, {"w": "Car", "ipa": "/kɑːr/", "m": "Xe ô tô, xe hơi", "ex": "He goes to work by car every morning."}, {"w": "Train", "ipa": "/treɪn/", "m": "Tàu hòa; xe lửa", "ex": "They took a train from Paris to Berlin."}, {"w": "Plane", "ipa": "/pleɪn/", "m": "Máy bay", "ex": "It was my first time flying on a plane."}, {"w": "Ship", "ipa": "/ʃɪp/", "m": "Tàu thủy, thuyền lớn", "ex": "The cargo ship is carrying goods across the ocean."}, {"w": "Boat", "ipa": "/bout/", "m": "Thuyền, xuồng", "ex": "We went fishing on a small boat."}, {"w": "Bicycle (Bike)", "ipa": "/ˈbaɪsɪkl/", "m": "Xe đạp", "ex": "She rides her bicycle to school every day."}, {"w": "Motorbike", "ipa": "/ˈməʊtərbaɪk/", "m": "Xe máy, mô tô", "ex": "He delivered the food quickly on his motorbike."}, {"w": "Subway", "ipa": "/ˈsʌbweɪ/", "m": "Tàu điện ngầm (Mỹ)", "ex": "She takes the subway to work every day."}, {"w": "Taxi", "ipa": "/ˈtæksi/", "m": "Xe taxi", "ex": "We caught a taxi to the hotel from the station."}, {"w": "Traffic", "ipa": "/ˈtræfɪk/", "m": "Giao thông; xe cổ", "ex": "We were stuck in traffic for over an hour."}]}, {"name": "Học tập (Education)", "words": [{"w": "Absent", "ipa": "/ˈæbsənt/", "m": "Vắng mặt", "ex": "Two students were absent from class today due to illness."}, {"w": "Achieve", "ipa": "/əˈtʃiːv/", "m": "Đạt được", "ex": "With hard work, you can achieve your goals."}, {"w": "By heart", "ipa": "/baɪ hɑːrt/", "m": "Thuộc lòng", "ex": "He can recite the poem by heart because he memorized it."}, {"w": "Cheat", "ipa": "/tʃiːt/", "m": "Gian lận", "ex": "It's against the rules to cheat on an exam."}, {"w": "Classroom", "ipa": "/ˈklaːsruːm/", "m": "Phòng học", "ex": "The students are sitting in the classroom, waiting for the lesson to start."}, {"w": "Clever", "ipa": "/ˈklevər/", "m": "Thông minh, nhanh trí", "ex": "She is very clever and learns new things quickly."}, {"w": "Course", "ipa": "/kɔːrs/", "m": "Khóa học", "ex": "She is taking an online course in graphic design."}, {"w": "Curriculum", "ipa": "/kəˈnɪkjʊləm/", "m": "Chương trình học", "ex": "The school curriculum includes science, literature, and art."}, {"w": "Degree", "ipa": "/dɪˈɡriː/", "m": "Bằng cấp", "ex": "He earned a degree in computer science last year."}, {"w": "Essay", "ipa": "/ˈeseɪ/", "m": "Bài luận", "ex": "I have to write a 500-word essay for homework."}, {"w": "Good at", "ipa": "/gʊd æt/", "m": "Giới về (môn gì)", "ex": "She is good at math and often helps her classmates."}, {"w": "Homework", "ipa": "/ 'houmwɜːrk/", "m": "Bài tập về nhà", "ex": "I need to finish my math homework before I watch TV."}, {"w": "Instructor", "ipa": "/ɪnˈstrʌktər/", "m": "Giảng viên, người hướng dẫn", "ex": "The swimming instructor taught the children how to swim."}, {"w": "Laboratory (Lab)", "ipa": "/ləˈbɒrətəri/", "m": "Phòng thí nghiệm", "ex": "We did a chemistry experiment in the laboratory today."}, {"w": "Learn about", "ipa": "/lɜːrn əˈbauːt/", "m": "Học về (cái gì)", "ex": "We will learn about world history this semester."}, {"w": "Mark", "ipa": "/mɑːrk/", "m": "Điểm số", "ex": "I got a high mark on my English test."}, {"w": "Memorize", "ipa": "/ˈmeməraɪz/", "m": "Ghi nhớ, học thuộc", "ex": "I need to memorize these vocabulary words for the test."}, {"w": "Primary school", "ipa": "/ˈpraɪməri skuːl/", "m": "Trường tiểu học", "ex": "Children start learning English in primary school."}, {"w": "Project", "ipa": "/ˈprɒdʒekt/", "m": "Dự án (học tập)", "ex": "Our science project is about solar energy."}, {"w": "Pupil", "ipa": "/ˈpjuːpl/", "m": "Học sinh (thường là học sinh nhỏ tuổi)", "ex": "The pupil answered the teacher's question confidently."}, {"w": "Research", "ipa": "/rɪˈsɜːrtʃ/", "m": "Nghiên cứu", "ex": "He is doing research on the history of the city for his report."}, {"w": "Secondary school", "ipa": "/ˈsekəndri skuːl/", "m": "Trường trung học cơ sở", "ex": "I went to secondary school in my hometown."}, {"w": "Subject", "ipa": "/ˈsʌbdʒɪkt/", "m": "Môn học", "ex": "My favorite subject in school is biology."}, {"w": "Take an exam", "ipa": "/teɪk ən ɪɡˈzæm/", "m": "Dự thi, đi thi", "ex": "I will take an English exam at the end of the course."}, {"w": "Term", "ipa": "/tɜːrm/", "m": "Học kỳ", "ex": "There are four months in our school term."}, {"w": "University", "ipa": "/ˌjuːnɪˈvɜːrsəti/", "m": "Trường đại học", "ex": "My brother is studying engineering at the university."}, {"w": "Write down", "ipa": "/raɪt daʊn/", "m": "Ghi chép lại", "ex": "Please write down the homework assignment in your notebook."}, {"w": "Library", "ipa": "/ˈlaɪbreri/", "m": "Thư viện", "ex": "I often study in the library after class."}, {"w": "Computer lab", "ipa": "/kəmˈpjuːtər læb/", "m": "Phòng máy tính", "ex": "The computer lab has new computers for students to use."}, {"w": "Auditorium", "ipa": "/ˌɔːdɪˈtɔːriəm/", "m": "Đại hội trường (khán phòng lớn)", "ex": "The school held an assembly in the auditorium."}, {"w": "Canteen", "ipa": "/kænˈtiːn/", "m": "Căn-tin, nhà ăn", "ex": "We have lunch in the school canteen at noon."}, {"w": "Gymnasium", "ipa": "/dʒɪm 'neɪziəm/", "m": "Phòng thể dục (nhà thi đấu)", "ex": "Our gymnasium is used for indoor sports and events."}, {"w": "Sports field", "ipa": "/spɔːrts fiːld/", "m": "Sân thể thao", "ex": "Students play football on the sports field after school."}, {"w": "Art room", "ipa": "/ɑːrt ruːm/", "m": "Phòng mỹ thuật", "ex": "We paint pictures in the art room."}, {"w": "Music room", "ipa": "/ˈmjuːzɪk ruːm/", "m": "Phòng âm nhạc", "ex": "The music room has a piano and many guitars."}, {"w": "Science room", "ipa": "/ˈsaɪəns ruːm/", "m": "Phòng khoa học", "ex": "There are microscopes in the science room for biology class."}, {"w": "Conference room", "ipa": "/ˈkɒnfərəns ruːm/", "m": "Phòng hợp", "ex": "Teachers meet in the conference room every Friday."}, {"w": "Principal's office", "ipa": "/ˈprɪnsəpəlz ˈɒfɪs/", "m": "Văn phòng hiệu trường", "ex": "I went to the principal's office to deliver a message."}, {"w": "Schoolyard", "ipa": "/ˈskuːl.jɑːrd/", "m": "Sân trường", "ex": "During break time, students play games in the schoolyard."}, {"w": "Hallway", "ipa": "/ˈhɔːlweɪ/", "m": "Hành lang", "ex": "Students should not run in the hallway."}, {"w": "Restroom", "ipa": "/ˈrestrʊm/", "m": "Nhà vệ sinh (công cộng)", "ex": "The restrooms are cleaned every day after school."}, {"w": "Study materials", "ipa": "/ˈstʌdi məˈtɪəriəlz/", "m": "Tài liệu học tập", "ex": "All study materials for the course are available online."}, {"w": "Textbook", "ipa": "/ˈtekstbʊk/", "m": "Sách giáo khoa", "ex": "I forgot my math textbook at home today."}, {"w": "Note", "ipa": "/nout/", "m": "Ghi chú", "ex": "She took note of the teacher's instructions."}, {"w": "Assignment", "ipa": "/əˈsaɪnmənt/", "m": "Bài tập, nhiệm vụ được giao", "ex": "Our assignment is to write an essay about the environment."}, {"w": "Deadline", "ipa": "/ˈdedlaɪn/", "m": "Hạn chốt", "ex": "The deadline for the assignment is next Monday."}, {"w": "Quiz", "ipa": "/kwɪz/", "m": "Bài kiểm trangắn", "ex": "We have a short quiz every Friday in history class."}, {"w": "Exam preparation", "ipa": "/ɪɡˈzæm prepəˈreɪʃən/", "m": "Sự chuẩn bị cho kỳ thi", "ex": "Exam preparation courses can help you improve your test scores."}, {"w": "Study group", "ipa": "/ˈstʌdi gruːp/", "m": "Nhóm học tập", "ex": "I joined a study group to prepare for the exam together."}, {"w": "Review", "ipa": "/rɪˈvjuː/", "m": "Ôn tập; xem lại", "ex": "You should review your notes before the exam."}, {"w": "Preschool", "ipa": "/ˈpriːskuːl/", "m": "Trường mầm non/mẫu giáo", "ex": "Their 4-year-old daughter goes to preschool each day."}, {"w": "High school", "ipa": "/haɪ skuːl/", "m": "Trường trung học phổ thông", "ex": "She will go to high school next year when she turns 15."}, {"w": "College", "ipa": "/ˈkɒlɪdʒ/", "m": "Trường cao đẳng/đại học (cấp CĐ)", "ex": "He plans to go to college after finishing high school."}, {"w": "Graduate school", "ipa": "/ˈgrædʒuət skuːl/", "m": "Cao học (sau đại học)", "ex": "She decided to attend graduate school to get a master's degree."}, {"w": "Student", "ipa": "/ˈstuːdnt/", "m": "Học sinh, sinh viên", "ex": "The student is doing homework in the library."}, {"w": "Teacher", "ipa": "/ˈtiːtfər/", "m": "Giáo viên", "ex": "The teacher explained the lesson very clearly."}, {"w": "Teach", "ipa": "/tiːtf/", "m": "Dạy học, giảng dạy", "ex": "She loves to teach English to young learners."}, {"w": "Study (v)", "ipa": "/ˈstʌdi/", "m": "Học, nghiên cứu", "ex": "He likes to study in a quiet room."}, {"w": "Learn", "ipa": "/lɜːrn/", "m": "Học, học hỏi", "ex": "I want to learn a new language like French."}, {"w": "School", "ipa": "/skuːl/", "m": "Trường học; việc học ở trường", "ex": "School starts at 8:00 AM and ends at 3:00 PM."}, {"w": "Exam", "ipa": "/ɪɡˈzæm/", "m": "Kỳ thi, bài thi", "ex": "She studied hard for the final exam."}, {"w": "Mathematics (Math)", "ipa": "/ˌmæθəˈmætɪks/", "m": "Môn toán", "ex": "Not everyone likes mathematics, but it's very important."}, {"w": "History", "ipa": "/ˈhɪstri/", "m": "Môn lịch sử; lịch sử", "ex": "In history class, we learned about ancient Egypt."}, {"w": "Geography", "ipa": "/dʒiˈɒgrəfi/", "m": "Môn địa lý; địa lý học", "ex": "Geography teaches us about different countries and landscapes."}, {"w": "Physics", "ipa": "/ˈfɪzɪks/", "m": "Môn vật lý; vật lý học", "ex": "Physics experiments in the lab can be very interesting."}, {"w": "Chemistry", "ipa": "/ˈkemɪstri/", "m": "Môn hóa học", "ex": "We learned about different chemicals in chemistry class."}, {"w": "Biology", "ipa": "/baɪˈplədʒi/", "m": "Môn sinh học", "ex": "Biology class often involves looking at plants and animals."}, {"w": "Literature", "ipa": "/ˈlɪtrətfər/", "m": "Môn văn học; văn chương", "ex": "We are reading Shakespeare's play in literature class."}, {"w": "Art", "ipa": "/ɑːrt/", "m": "Môn mỹ thuật; nghệ thuật", "ex": "In art class, we learn to draw and paint."}, {"w": "Music", "ipa": "/ˈmjuːzɪk/", "m": "Môn âm nhạc; âm nhạc", "ex": "She plays the guitar in music class."}]}, {"name": "Công việc (Work)", "words": [{"w": "Accountant", "ipa": "/ə'kauntənt/", "m": "Nhân viên kế toán", "ex": "The accountant prepared the financial report for the company."}, {"w": "Apply for", "ipa": "/ə'plaɪ fɔːr/", "m": "Nộp đơn ứng tuyển (công việc)", "ex": "He decided to apply for a job at a tech company."}, {"w": "Assistant", "ipa": "/əˈsɪstənt/", "m": "Trợ lý", "ex": "Her assistant helps her schedule all her meetings."}, {"w": "Career", "ipa": "/kəˈrɪər/", "m": "Sự nghiệp", "ex": "She wants a career in medicine, so she applied to medical school."}, {"w": "Colleague", "ipa": "/ˈkɒliːɡ/", "m": "Đồng nghiệp", "ex": "He is having lunch with a colleague from his office."}, {"w": "Contract", "ipa": "/ˈkɒntrækt/", "m": "Hợp đồng", "ex": "I signed a one-year contract with the new employer."}, {"w": "Director", "ipa": "/dɪˈrektər/", "m": "Giám đốc, đạo diễn", "ex": "The manager will discuss the project details in the meeting."}, {"w": "Employee", "ipa": "/ɪmˈplɔɪiː/", "m": "Nhân viên, người lao động", "ex": "The company has over 100 employees working in different departments."}, {"w": "Farming", "ipa": "/ˈfɑːmɪŋ/", "m": "Nông nghiệp, việc canh tác", "ex": "Her uncle is a farmer who grows rice and vegetables."}, {"w": "Full-time", "ipa": "/ˌfʊlˈtaɪm/", "m": "Toàn thời gian", "ex": "She is looking for a full-time job after graduation."}, {"w": "Income", "ipa": "/ˈɪŋkʌm/", "m": "Thu nhập", "ex": "His main source of income is his full-time job."}, {"w": "Industry", "ipa": "/ˈɪndəstri/", "m": "Ngành công nghiệp", "ex": "He works in the technology industry."}, {"w": "Manage", "ipa": "/ˈmænɪdʒ/", "m": "Quản lý, xoay xở", "ex": "She manages a team of ten people in her department."}, {"w": "Out of work", "ipa": "/ˌaʊt əv 'wɜːrk/", "m": "Thất nghiệp, không có việc làm", "ex": "After the company closed, many people were out of work."}, {"w": "Profession", "ipa": "/prəˈfeʃən/", "m": "Nghề nghiệp (đời hỏi trình độ cao)", "ex": "Teaching is a rewarding profession."}, {"w": "Promote", "ipa": "/prəˈmout/", "m": "Thăng chức; quảng bá", "ex": "He worked hard and earned a promotion to senior manager."}, {"w": "Retire", "ipa": "/rɪˈtaɪər/", "m": "Nghì huu", "ex": "My grandfather will retire from his job next year."}, {"w": "Salary", "ipa": "/ˈsæləri/", "m": "Tiền lương", "ex": "She gets a monthly salary for her work at the bank."}, {"w": "Successful", "ipa": "/səkˈsesfəl/", "m": "Thành công", "ex": "She is a successful businesswoman who runs her own company."}, {"w": "Tax", "ipa": "/tæks/", "m": "Thuế", "ex": "Everyone who earns an income has to pay income tax."}, {"w": "Work for", "ipa": "/wɜːrk fɔːr/", "m": "Làm việc cho (ai/công ty nào)", "ex": "I work for a multinational company."}, {"w": "Office", "ipa": "/ˈɒfɪs/", "m": "Văn phòng", "ex": "She works in an office from 9 am to 5 pm."}, {"w": "Boss", "ipa": "/bɒs/", "m": "Sếp, cấp trên", "ex": "My boss gave me a day off on Friday."}, {"w": "Manager", "ipa": "/ˈmænɪdʒər/", "m": "Người quản lý", "ex": "The manager will discuss the project details in the meeting."}, {"w": "Meeting", "ipa": "/ˈmiːtɪŋ/", "m": "Cược hợp", "ex": "We have a team meeting every Monday morning."}, {"w": "Project", "ipa": "/ˈprɒdʒekt/", "m": "Dự án", "ex": "Our team is working on a project for a big client."}, {"w": "Deadline", "ipa": "/ˈdedlaɪn/", "m": "Hạn chót", "ex": "The deadline for the report is this Friday."}, {"w": "Task", "ipa": "/tɑːsk/", "m": "Nhiệm vụ, công việc phải làm", "ex": "My first task of the day is to answer all the emails."}, {"w": "Overtime", "ipa": "/ˈoʊvərˌtaɪm/", "m": "Giờ làm thêm, tăng ca", "ex": "We had to work overtime to finish the project by the deadline."}, {"w": "Employer", "ipa": "/ɪmˈplɔɪər/", "m": "Người tuyển dụng, chủ", "ex": "The employer is interviewing candidates for the new position."}, {"w": "Shift", "ipa": "/ʃɪft/", "m": "Ca làm việc", "ex": "I work the morning shift at the factory."}, {"w": "Internship", "ipa": "/ˈɪntɜːnʃɪp/", "m": "Kỳ thực tập", "ex": "She is doing a summer internship at a law firm."}, {"w": "Resume (CV)", "ipa": "/ˈrezəmeɪ/", "m": "Sơ yếu lý lịch, CV", "ex": "He sent his resume to five different companies."}, {"w": "Interview", "ipa": "/ˈɪntəvjuː/", "m": "Phòng vấn; buổi phòng vấn", "ex": "She has a job interview scheduled for tomorrow morning."}, {"w": "Skill", "ipa": "/skɪl/", "m": "Kỹ năng", "ex": "Computer skills are important in many jobs nowadays."}, {"w": "Experience", "ipa": "/ɪkˈspɪəriəns/", "m": "Kinh nghiệm", "ex": "She has five years of experience in the banking industry."}, {"w": "Coworker", "ipa": "/ˈkouˌwɜːrkər/", "m": "Đồng nghiệp", "ex": "He is having lunch with a colleague from his office."}, {"w": "Career path", "ipa": "/kəˈnər pæθ/", "m": "Con đường sự nghiệp", "ex": "He is planning his career path in the IT field."}, {"w": "Break (noun)", "ipa": "/breɪk/", "m": "Giờ giải lao, giờ nghị", "ex": "We have a short break for coffee at 10:30."}, {"w": "Workplace", "ipa": "/ˈwɜːrkpleɪs/", "m": "Nơi làm việc", "ex": "They ensure the workplace is safe and clean for all employees."}, {"w": "Company", "ipa": "/ˈkʌmpəni/", "m": "Công ty", "ex": "She started her own company that sells handmade crafts."}, {"w": "Business", "ipa": "/ˈbɪznəs/", "m": "Việc kinh doanh; doanh nghiệp", "ex": "My father runs a small family business."}, {"w": "Engineer", "ipa": "/ˌendʒɪˈnɪər/", "m": "Kỹ sư", "ex": "Her husband works as an engineer."}, {"w": "Nurse", "ipa": "/nɜːrs/", "m": "Y tá", "ex": "The nurse took my temperature at the clinic."}, {"w": "Farmer", "ipa": "/ˈfɑːrmər/", "m": "Nông dân", "ex": "Her uncle is a farmer who grows rice and vegetables."}, {"w": "Lawyer", "ipa": "/ˈlɔːjər/", "m": "Luật sư", "ex": "He consulted a lawyer about the contract."}, {"w": "Chef", "ipa": "/ʃef/", "m": "Đầu bếp (bếp trưởng)", "ex": "He got a job as a chef at a French restaurant."}, {"w": "Waiter", "ipa": "/ˈweɪtər/", "m": "Phục vụ nam", "ex": "The waiter took our orders at the restaurant."}, {"w": "Waitress", "ipa": "/ˈweɪtrəs/", "m": "Phục vụ nữ", "ex": "The waitress brought us the menu and some water."}, {"w": "Driver", "ipa": "/ˈdraɪvər/", "m": "Tài xế, người lái xe", "ex": "He works as a taxi driver in the city."}, {"w": "Secretary", "ipa": "/ˈsekrəteri/", "m": "Thư ký", "ex": "The secretary scheduled a meeting for next week."}, {"w": "Resign", "ipa": "/rɪˈzaɪn/", "m": "Từ chức, thời việc", "ex": "She decided to resign from her position to pursue further studies."}, {"w": "Hire", "ipa": "/ˈhaɪər/", "m": "Thuê, tuyển dụng", "ex": "The company plans to hire 10 new employees this year."}, {"w": "Fire (dismiss)", "ipa": "/faɪər/", "m": "Sa thải", "ex": "The employee was fired for repeated lateness."}, {"w": "Client", "ipa": "/ˈklaɪənt/", "m": "Khách hàng (của dịch vụ)", "ex": "The designer is meeting with a client to discuss the new project."}, {"w": "Department", "ipa": "/dɪˈpɑːrtmənt/", "m": "Phòng ban, bộ phận", "ex": "He works in the sales department of an electronics company."}]}, {"name": "Sức khỏe (Health)", "words": [{"w": "Ache", "ipa": "/eɪk/", "m": "Đau, nhức (thường dùng trong từ ghép: headache, v.v.)", "ex": "After the long run, she felt an ache in her legs."}, {"w": "Allergic (to)", "ipa": "/əˈlɜːrdʒɪk/", "m": "Dị ứng (với)", "ex": "She is allergic to cats, so she sneezes when she is near them."}, {"w": "Bandage", "ipa": "/ˈbændɪdʒ/", "m": "Băng gạc; bằng bó", "ex": "They put a bandage on his cutto stop the bleeding."}, {"w": "Bleed", "ipa": "/bliːd/", "m": "Chảy máu", "ex": "Her knee started to bleed when she fell off the bike."}, {"w": "Checkup", "ipa": "/ˈtʃekʌp/", "m": "Khám sức khỏe tổng quát", "ex": "I go for a medical checkup every year."}, {"w": "Cold", "ipa": "/kəʊld/", "m": "Cảm lạnh; bị cảm lạnh", "ex": "He has a cold and is sneezing a lot."}, {"w": "Cure", "ipa": "/kjʊr/", "m": "Chữa khởi, chữa trị; phương thuốc", "ex": "There is no cure for the common cold, but resting helps."}, {"w": "Cut", "ipa": "/kʌt/", "m": "Vết cắt; cắt", "ex": "He has a small cut on his finger from the paper."}, {"w": "Diet", "ipa": "/ˈdaɪət/", "m": "Chế độ ăn uống, ăn kiêng", "ex": "She maintains a healthy diet with lots of vegetables."}, {"w": "Doctor", "ipa": "/ˈdɒktər/", "m": "Bác sĩ", "ex": "The doctor gave me medicine for my cough."}, {"w": "Emergency", "ipa": "/ɪˈmɜːrdʒənsi/", "m": "Tình trạng khẩn cấp; cấp cứu", "ex": "The ambulance arrived quickly in the emergency."}, {"w": "Exercise", "ipa": "/ˈeksərsaɪz/", "m": "Tập thể dục; bài tập thể dục", "ex": "Regular exercise can help you stay healthy."}, {"w": "Fever", "ipa": "/ˈfiːvər/", "m": "Cơn sốt; sốt", "ex": "He has a high fever, so he's resting in bed."}, {"w": "Get better", "ipa": "/get 'betər/", "m": "Trở nên khỏe hơn, bình phục", "ex": "With rest and medicine, he will get better soon."}, {"w": "Gym", "ipa": "/dʒɪm/", "m": "Phòng tập gym; tập gym", "ex": "She does weight training at the gym twice a week."}, {"w": "Healthy", "ipa": "/ˈhelθi/", "m": "Khỏe mạnh; lành mạnh (đồ ăn, lối sống)", "ex": "Eating fruits and vegetables helps you stay healthy."}, {"w": "Medicine", "ipa": "/ˈmedɪsən/", "m": "Thuốc, được phẩm", "ex": "Take this medicine twice a day after meals."}, {"w": "Operation", "ipa": "/ˌɒpəˈreɪʃən/", "m": "Ca phẫu thuật, sự phẫu thuật", "ex": "The operation on his knee was successful."}, {"w": "Pharmacy", "ipa": "/ˈfɑːrməsi/", "m": "Nhà thuốc, hiệu thuốc", "ex": "I bought the medicine at the pharmacy near my house."}, {"w": "Prescription", "ipa": "/prɪˈskriːpʃən/", "m": "Đơn thuốc", "ex": "The doctor wrote a prescription for pain medication."}, {"w": "Recover (from)", "ipa": "/rɪˈkʌvər/", "m": "Bình phục, hồi phục (sau...)", "ex": "She is recovering from the flu and will return to work tomorrow."}, {"w": "Rest", "ipa": "/rest/", "m": "Nghì ngơi; sự nghi ngơi", "ex": "The doctor told him to rest for a few days."}, {"w": "Sore throat", "ipa": "/sɔːr θrout/", "m": "Đau họng", "ex": "I have a sore throat, so it's hard to swallow."}, {"w": "Suffer from", "ipa": "/ˈsʌfər frʌm/", "m": "Chịu đựng, mắc phải (bệnh gì)", "ex": "He suffers from back pain because of long hours of work."}, {"w": "Unwell", "ipa": "/ʌnˈwel/", "m": "Khó ở, thấy không khỏe", "ex": "He has been feeling unwell since yesterday."}, {"w": "Vitamin", "ipa": "/ˈvaɪtəmɪn/", "m": "Vitamin", "ex": "Fruits and vegetables are rich in vitamins."}, {"w": "Nutrition", "ipa": "/nuːˈtrɪʃən/", "m": "Dinh dưỡng", "ex": "Good nutrition is essential for children's growth."}, {"w": "Wellness", "ipa": "/ˈwelnəs/", "m": "Sức khỏe, sự khỏe mạnh (nói chung)", "ex": "Getting enough sleep is important for your overall wellness."}, {"w": "Mental health", "ipa": "/ˈmentl helθ/", "m": "Sức khỏe tinh thần", "ex": "Talking to friends can improve your mental health."}, {"w": "Physical health", "ipa": "/ˈfɪzɪkl helθ/", "m": "Sức khỏe thể chất", "ex": "Regular exercise is good for your physical health."}, {"w": "Hospital", "ipa": "/ˈhɒspɪtl/", "m": "Bệnh viện", "ex": "He had to stay in the hospital for three days."}, {"w": "Treatment", "ipa": "/ˈtriːtmənt/", "m": "Sự điều trị, phép trị bệnh", "ex": "She is receiving treatment for her back pain."}, {"w": "Symptom", "ipa": "/ˈsɪmptəm/", "m": "Triệu chứng", "ex": "A fever can be a symptom of an infection."}, {"w": "Healthy lifestyle", "ipa": "/ˈhelθi /laɪfstaɪl/", "m": "Lối sống lành mạnh", "ex": "Eating vegetables and exercising are part of a healthy lifestyle."}, {"w": "Hygiene", "ipa": "/ˈhaɪdʒiːn/", "m": "Vệ sinh (sự sạch sẽ)", "ex": "Washing your hands often is important for good hygiene."}, {"w": "Fitness", "ipa": "/ˈfɪtnəs/", "m": "Thể lực; sự khỏe khoản", "ex": "He goes to the gym every day to maintain his fitness."}, {"w": "Vaccine", "ipa": "/ˈvæksiːn/", "m": "Vắc-xin", "ex": "Children get vaccines to protectthem from diseases."}, {"w": "Well-being", "ipa": "/ˈwelˈbiːɪŋ/", "m": "Sự khỏe mạnh, tình trạng hạnh phúc", "ex": "Yoga and meditation can improve your mental well-being."}, {"w": "Weight", "ipa": "/weɪt/", "m": "Cân nặng; trọng lượng", "ex": "Regular exercise helped him lose weight."}, {"w": "Blood pressure", "ipa": "/blʌdˈprefər/", "m": "Huyết áp", "ex": "The nurse took my blood pressure at the clinic."}, {"w": "Dentist", "ipa": "/ˈdentɪst/", "m": "Nha sĩ", "ex": "I go to the dentist twice a year to check my teeth."}, {"w": "Therapy", "ipa": "/ˈθerəpi/", "m": "Liệu pháp trị liệu", "ex": "Physical therapy helped him walk again after the accident."}, {"w": "Physical therapy", "ipa": "/ˈfɪzɪkl ˈθerəpi/", "m": "Vật lý trị liệu", "ex": "After the injury, he attended physical therapy sessions."}, {"w": "Illness", "ipa": "/ˈɪlnəs/", "m": "Bệnh, tình trạng bệnh", "ex": "Flu is a common illness that spreads easily."}, {"w": "Disease", "ipa": "/dɪˈziːz/", "m": "Bệnh tật, căn bệnh", "ex": "Malaria is a disease transmitted by mosquitoes."}, {"w": "Infection", "ipa": "/ɪnˈfekʃən/", "m": "Sự nhiễm trùng; bệnh truyền nhiễm", "ex": "The cut on his hand got an infection because he didn't clean it."}, {"w": "Virus", "ipa": "/ˈvaɪrəs/", "m": "Vi rút", "ex": "The flu is caused by a virus."}, {"w": "Bacteria", "ipa": "/bækˈtɪəriə/", "m": "Vi khuẩn", "ex": "Boiling water kills bacteria to make it safe to drink."}, {"w": "Flu", "ipa": "/fluː/", "m": "Cúm, bệnh cúm", "ex": "She got the flu and had to stay in bed for a week."}, {"w": "Headache", "ipa": "/ˈhedeɪk/", "m": "Đau đầu; con nhức đầu", "ex": "I have a headache because I didn't sleep well."}, {"w": "Stomachache", "ipa": "/ˈstʌməkeɪk/", "m": "Đau bụng, đau dạ dày", "ex": "Eating too much candy gave the child a stomachache."}, {"w": "Cough", "ipa": "/kɒf/", "m": "Ho; cơn ho", "ex": "Her cough got better after she took the syrup."}, {"w": "Pain", "ipa": "/peɪn/", "m": "Đau đón; cơn đau", "ex": "He felt a sharp pain in his knee after running."}, {"w": "Allergy", "ipa": "/ˈælədʒi/", "m": "Dị ứng (sự dị ứng)", "ex": "He's allergic to peanuts, so he can't eat this cake."}, {"w": "Asthma", "ipa": "/ˈæzmə/", "m": "Bệnh hen suyễn", "ex": "She uses an inhaler because she has asthma."}, {"w": "Diabetes", "ipa": "/ˌdaɪəˈbiːtiːz/", "m": "Bệnh tiểu đường", "ex": "He controls his diabetes by eating healthily."}, {"w": "High blood pressure", "ipa": "/haɪ blʌdˈprefər/", "m": "Cao huyết áp", "ex": "Stress can cause high blood pressure in some people."}, {"w": "Cancer", "ipa": "/ˈkænsər/", "m": "Bệnh ung thư", "ex": "Cancer treatments can include surgery and chemotherapy."}, {"w": "Stroke", "ipa": "/strouk/", "m": "Cơn đột quy", "ex": "After his stroke, he had to learn to speak again."}, {"w": "Heart attack", "ipa": "/hɑːrt əˈtæk/", "m": "Cơn đau tim, nhồi máu cơ tim", "ex": "Eating healthy and exercising can reduce the risk of a heart attack."}, {"w": "Depression", "ipa": "/dɪˈpreʃən/", "m": "Bệnh trầm cảm; sự phiên muộn", "ex": "She went to a therapist to help with her depression."}, {"w": "Anxiety", "ipa": "/æŋˈzaɪəti/", "m": "Sự lo âu, lo lắng", "ex": "Before exams, he often feels a lot of anxiety."}, {"w": "Insomnia", "ipa": "/ɪnˈspɒmniə/", "m": "Chứng mất ngủ", "ex": "Drinking coffee at night can cause insomnia."}, {"w": "Ambulance", "ipa": "/ˈæmbjʊləns/", "m": "Xe cứu thương", "ex": "We called an ambulance whenshe fell and hurt herself badly."}, {"w": "Patient", "ipa": "/ˈpeɪʃnt/", "m": "Bệnh nhân", "ex": "The patient is waiting to see the doctor."}, {"w": "Sick (ill)", "ipa": "/sɪk/", "m": "Óm, bệnh", "ex": "She is sick today, so she will stay home and rest."}, {"w": "Injure", "ipa": "/ˈɪndʒər/", "m": "Làm bị thương", "ex": "He injured his arm while playing basketball."}, {"w": "Injury", "ipa": "/ˈɪndʒəri/", "m": "Chấn thương, vết thương", "ex": "She has a knee injury from playing football."}]}, {"name": "Gia đình (Family)", "words": [{"w": "Admire", "ipa": "/ədˈmaɪər/", "m": "Ngưỡng mô, khâm phục", "ex": "I really admire the way my mother handles problems."}, {"w": "Anniversary", "ipa": "/ˌænɪˈvɜːrseri/", "m": "Ngày kỳ niệm", "ex": "Today is my parents' 30th wedding anniversary."}, {"w": "Argue", "ipa": "/ˈɑːrgjuː/", "m": "Tranh cải, cải nhau", "ex": "I sometimes argue with my brother about silly things."}, {"w": "Bring up", "ipa": "/briŋʌp/", "m": "Nuôi nắng, nuôi dạy", "ex": "It's not easy to bring up children, but my parents did a great job."}, {"w": "Close-knit", "ipa": "/ˌkloʊsˈnɪt/", "m": "Gắn bó, khẳng khít", "ex": "We have a close-knit family that supports each other."}, {"w": "Family", "ipa": "/ˈfæməli/", "m": "Gia đình", "ex": "My family often has dinner together on weekends."}, {"w": "Friendship", "ipa": "/ˈfrendʃɪp/", "m": "Tình bạn", "ex": "Friendship can sometimes feel as close as family."}, {"w": "Get on (with)", "ipa": "/getɒn/", "m": "Hòa hợp, hòa thuận (với ai)", "ex": "I get on well with my siblings; we rarely argue."}, {"w": "Get together", "ipa": "/get təˈɡeðər/", "m": "Tụ hợp, gặp mặt nhau", "ex": "Our family tries to get together every New Year."}, {"w": "Go out with", "ipa": "/gòu aʊt wɪð/", "m": "Hẹn hò với (ai)", "ex": "She's going out with her friends tonight to see a movie."}, {"w": "Introduce", "ipa": "/ˌɪntrəˈduːs/", "m": "Giới thiệu", "ex": "Let me introduce you to my parents."}, {"w": "Jealous (of)", "ipa": "/ˈdʒeləs/", "m": "Ghen tỉ (với)", "ex": "He was jealous of his brother's new toy."}, {"w": "Look after", "ipa": "/lʊk ˈɑːftər/", "m": "Chăm sóc, trông nom", "ex": "I need to look after my littlesister while my parents are out."}, {"w": "Make friends (with)", "ipa": "/meɪk frendz/", "m": "Kết bạn (với ai)", "ex": "He finds it easy to make friends with new people."}, {"w": "Married (to)", "ipa": "/ˈmærid/", "m": "Đã kết hôn (với)", "ex": "She is married to her high school sweetheart."}, {"w": "Neighborhood", "ipa": "/ˈneɪbərhʊd/", "m": "Khu xóm, hàng xóm láng giềng", "ex": "Our neighborhood is very safe and family-friendly."}, {"w": "Relative", "ipa": "/ˈrelətɪv/", "m": "Họ hàng, người thân", "ex": "We invited all our friends and relatives to the wedding."}, {"w": "Reliable", "ipa": "/rɪˈlaɪəbl/", "m": "Đáng tin cây", "ex": "He is very reliable, so his family trusts him completely."}, {"w": "Romantic", "ipa": "/roʊˈmæntɪk/", "m": "Lăng mạn", "ex": "They had a romantic dinner for theirwedding anniversary."}, {"w": "Support", "ipa": "/səˈpɔːrt/", "m": "Ủng hộ, hỗ trợ", "ex": "My family always supports me in everything I do."}, {"w": "Visit a relation", "ipa": "/ˈvɪzɪtəriˈleɪʃən/", "m": "Thăm người thân", "ex": "We will visit our relations in the countryside for the holiday."}, {"w": "Proud (of)", "ipa": "/prəʊd (ʌv)/", "m": "Tự hào (về)", "ex": "My parents are proud of me for graduating university."}, {"w": "Personality", "ipa": "/ˌpɜːrsəˈnæləti/", "m": "Tính cách, cá tính", "ex": "Each child in that family has a different personality."}, {"w": "Quality time", "ipa": "/ˈkwɒləti taɪm/", "m": "Thời gian quý báu (cho gia đình...)", "ex": "I try to spend quality time with my family on Sundays."}, {"w": "Father", "ipa": "/ˈfɑːðər/", "m": "Bố, cha", "ex": "My father taught me howto ride a bicycle."}, {"w": "Mother", "ipa": "/ˈmʌðər/", "m": "Mẹ", "ex": "Her mother is cooking dinner in the kitchen."}, {"w": "Parent", "ipa": "/ˈpeərənt/", "m": "Cha hoặc mẹ, phụ huynh", "ex": "As a parent, he always tries to spend quality time with his kids."}, {"w": "Husband", "ipa": "/ˈhʌzbænd/", "m": "Người chồng", "ex": "Her husband works as an engineer."}, {"w": "Wife", "ipa": "/waɪf/", "m": "Người vợ", "ex": "He and his wife are celebrating their anniversary today."}, {"w": "Spouse", "ipa": "/spaʊs/", "m": "Vợ hoặc chồng (người phối ngẫu)", "ex": "Each spouse should support the other in a marriage."}, {"w": "Son", "ipa": "/sʌn/", "m": "Con trai (của cha mẹ)", "ex": "Their son is ten years old and loves football."}, {"w": "Daughter", "ipa": "/ˈdɔːtər/", "m": "Con gái", "ex": "I have one daughter who is in kindergarten."}, {"w": "Child", "ipa": "/tʃaɪld/", "m": "Đứa trẻ, con (số nhiều: children)", "ex": "Their child is very polite and well-behaved."}, {"w": "Brother", "ipa": "/ˈbrʌðər/", "m": "Anh/em trai", "ex": "My older brother helps me with my homework."}, {"w": "Sister", "ipa": "/ˈsɪstər/", "m": "Chị/em gái", "ex": "Her sister lives in a different city."}, {"w": "Sibling", "ipa": "/ˈsɪblɪŋ/", "m": "Anh/chị/em ruột", "ex": "He has three siblings: two brothers and one sister."}, {"w": "Grandfather", "ipa": "/ˈgrænfɑːðər/", "m": "Ông (nội/ngoại)", "ex": "My grandfather tells us stories about when he was young."}, {"w": "Grandmother", "ipa": "/ˈgrænmʌðər/", "m": "Bà (nội/ngoại)", "ex": "She visits her grandmother every weekend."}, {"w": "Grandparent", "ipa": "/ˈgrændpeərənt/", "m": "Ông bà (nội, ngoại)", "ex": "Many children love spending time with their grandparents."}, {"w": "Grandchild", "ipa": "/ˈgræntʃaɪld/", "m": "Cháu (của ông bà)", "ex": "They are happy to have their first grandchild this year."}, {"w": "Uncle", "ipa": "/ˈʌŋkl/", "m": "Chú, bác, cậu", "ex": "My uncle often takes us fishing on weekends."}, {"w": "Aunt", "ipa": "/ænt/", "m": "Cô, dì, thím, mợ", "ex": "Her aunt bought her a beautiful dress for her birthday."}, {"w": "Cousin", "ipa": "/ˈkʌzn/", "m": "Anh/chị/em họ", "ex": "I have a cousin who is the same age as me."}, {"w": "Nephew", "ipa": "/ˈnefjuː/", "m": "Cháu trai (con anh/chị/em)", "ex": "Her nephew is only three years old."}, {"w": "Niece", "ipa": "/niːs/", "m": "Cháu gái (con anh/chị/em)", "ex": "I bought a toy for my little niece."}, {"w": "Mother-in-law", "ipa": "/ˈmʌðərɪn lɔː/", "m": "Mẹ chồng hoặc mẹ vợ", "ex": "Her mother-in-law taught her how to cook her son's favorite meal."}, {"w": "Stepmother", "ipa": "/ˈstepmʌðər/", "m": "Mẹ kế", "ex": "Cinderella's stepmother treated her poorly in the story."}, {"w": "Engaged", "ipa": "/ɪnˈgeɪdʒd/", "m": "Đã đính hôn", "ex": "They got engaged last month and plan to marry next year."}, {"w": "Divorced", "ipa": "/đĩ'vɔːrst/", "m": "Đã ly hôn", "ex": "He is divorced but he still spends a lot of time with his children."}, {"w": "Single", "ipa": "/ˈsɪŋɡl/", "m": "Độc thân", "ex": "She is single and not looking for a relationship right now."}, {"w": "Widow", "ipa": "/ˈwɪdəʊ/", "m": "Góa phụ (người đàn bà mất chồng)", "ex": "The widow lives alone but her children visit often."}, {"w": "Household", "ipa": "/ˈhaʊshəʊld/", "m": "Hộ gia đình", "ex": "There are five members in our household."}, {"w": "Nuclear family", "ipa": "/ˈnuːkliərˈfæməli/", "m": "Gia đình hạt nhân (chỉ gồm bố mẹ và con cái)", "ex": "Their nuclear family consists of just the parents and two kids."}, {"w": "Extended family", "ipa": "/ɪkˈstendɪdˈfæməli/", "m": "Gia đình mở rộng (đa thế hệ)", "ex": "At the reunion, the extended family gathered together."}, {"w": "Single parent", "ipa": "/ˈsɪŋɡl ˈperənt/", "m": "Bố/mẹ đơn thân", "ex": "She is a single parent raising two children on her own."}, {"w": "Generation gap", "ipa": "/ˌdʒenəˈreɪʃn gæp/", "m": "Khoảng cách thể hệ", "ex": "There is a generation gap between the young and the elderly on this issue."}, {"w": "Childhood", "ipa": "/ˈtʃaɪldhʊd/", "m": "Tuổi thơ, thời thơ ấu", "ex": "He spent his childhood in a small village."}, {"w": "Marry", "ipa": "/ˈmæri/", "m": "Kết hôn, lấy vợ/chồng", "ex": "My parents decided to marry after only six months of dating."}]}, {"name": "Môi trường (Environment)", "words": [{"w": "Aware (of)", "ipa": "/əˈweər/", "m": "Nhận thức (về điều gì)", "ex": "People are becoming more aware of climate change."}, {"w": "Climate change", "ipa": "/ˈklaɪmət tʃeɪndʒ/", "m": "Biến đổi khí hậu", "ex": "Climate change is causing more extreme weather events."}, {"w": "Damage (to)", "ipa": "/ˈdæmɪdʒ/", "m": "Gây thiệt hại (cho...); sự thiệt hại", "ex": "Pollution can cause serious damage to the environment."}, {"w": "Earth", "ipa": "/ɜːrθ/", "m": "Trái Đất; đất, mặt đất", "ex": "The Earth is getting warmer due to greenhouse gases."}, {"w": "Environment", "ipa": "/ɪnˈvaɪrənmənt/", "m": "Môi trường", "ex": "We must protect the environment by reducing pollution."}, {"w": "Environmentalist", "ipa": "/ɪnˌvaɪrənˈmentəlɪst/", "m": "Nhà môi trường học; người bảo vệ môi trường", "ex": "She became an environmentalist to help save the forests."}, {"w": "Extinct", "ipa": "/ɪkˈstɪŋkt/", "m": "Tuyết chủng", "ex": "Dinosaurs have been extinct for millions of years."}, {"w": "Petrol", "ipa": "/ˈpetrəl/", "m": "Xăng dầu (BrE)", "ex": "Cars that use petrol produce fumes that can pollute the air."}, {"w": "Increase", "ipa": "/ɪnˈkriːs/", "m": "Tăng lên; sự tăng", "ex": "There is an increase in global temperatures each decade."}, {"w": "Insect", "ipa": "/ˈɪnsekt/", "m": "Côn trùng", "ex": "Bees are insects that play a crucial role in pollination."}, {"w": "Jungle", "ipa": "/ˈdʒʌŋɡl/", "m": "Rừng nhiệt đối, rừng rậm", "ex": "They trekked through the jungle during their expedition."}, {"w": "Landscape", "ipa": "/ˈlændskeɪp/", "m": "Phong cảnh, cảnh quan", "ex": "The landscape of the mountains is breathtaking."}, {"w": "Litter", "ipa": "/ˈlɪtər/", "m": "Xà rác; rác (trên nơi công cộng)", "ex": "Please don't litter; use the trash bin."}, {"w": "Nature", "ipa": "/ˈneɪtfər/", "m": "Tự nhiên; thiên nhiên", "ex": "We went hiking to enjoy nature on the weekend."}, {"w": "Ocean", "ipa": "/ˈoʊʃən/", "m": "Đại dương, biển", "ex": "Plastic waste in the ocean is dangerous to marine life."}, {"w": "Pollution", "ipa": "/pəˈluːʃən/", "m": "Sự ô nhiễm", "ex": "Air pollution in the city is much worse than in the countryside."}, {"w": "Preserve", "ipa": "/prɪˈzɜːrv/", "m": "Bảo tồn, giữ gìn", "ex": "We need to preserve our forests for future generations."}, {"w": "Prevent (someone from)", "ipa": "/prɪˈvent/", "m": "Ngăn chặn (khởi...)", "ex": "Planting trees can help prevent soil erosion."}, {"w": "Rainforest", "ipa": "/ˈreɪnfɔrɪst/", "m": "Rùng mưa nhiệt đói", "ex": "The Amazon rainforest is home to a wide variety of species."}, {"w": "Recycle", "ipa": "/ˌriːˈsaɪkl/", "m": "Tái chế", "ex": "We recycle paper, glass, and plastic to reduce waste."}, {"w": "Species", "ipa": "/ˈspiːʃiːz/", "m": "Loài, chủng loài", "ex": "Many species of birds live on the island."}, {"w": "Waste", "ipa": "/weɪst/", "m": "Lăng phí; rác thải, chất thải", "ex": "We should reduce waste by reusing and recycling materials."}, {"w": "Wildlife", "ipa": "/ˈwaɪldlaɪf/", "m": "Động vật hoang đã", "ex": "The wildlife in this park includes deer and foxes."}, {"w": "Ecosystem", "ipa": "/ˈiːkouˌsɪstəm/", "m": "Hệ sinh thái", "ex": "Polluting one part of the ocean can affect the entire ecosystem."}, {"w": "Biodiversity", "ipa": "/ˌbaɪ.ovdaɪˈvɜːrsəti/", "m": "Sự đa dạng sinh học", "ex": "The biodiversity of coral reefs is being threatened by climate change."}, {"w": "Global warming", "ipa": "/ˌglʊblˈwɔːrmɪŋ/", "m": "Sự nóng lên toàn cầu", "ex": "Global warming affects ice caps and sea levels."}, {"w": "Renewable energy", "ipa": "/ˌɪˈnuːəblˈenərdʒi/", "m": "Năng lượng tái tạo", "ex": "Wind and solar power are forms of renewable energy."}, {"w": "Solar power", "ipa": "/ˈsoulərˈpauər/", "m": "Năng lượng mặt trời", "ex": "They installed panels on the roof to use solar power for electricity."}, {"w": "Wind energy", "ipa": "/wɪndˈenərdʒi/", "m": "Năng lượng gió", "ex": "The country invests in wind energy with many new wind farms."}, {"w": "Environmental protection", "ipa": "/ɪnˌvaɪrənˈmentl prəˈtekʃən/", "m": "Bảo vệ môi trường", "ex": "Laws about environmental protection help keep our air and water clean."}, {"w": "Conservation", "ipa": "/ˌkɒnsəˈveɪʃən/", "m": "Sự bảo tồn", "ex": "Wildlife conservation is important to save endangered animals."}, {"w": "Sustainable", "ipa": "/səˈsteɪnəbl/", "m": "Bền vững (thân thiện với môi trường)", "ex": "Using solar power is a sustainable energy solution."}, {"w": "Greenhouse gas", "ipa": "/ˈɡriːnhaʊsɡæs/", "m": "Khí nhà kính", "ex": "Carbon dioxide is a major greenhouse gas that traps heat."}, {"w": "Deforestation", "ipa": "/diːˌfɔːrɪˈsteɪʃn/", "m": "Nạn phá rừng", "ex": "Deforestation has led to the loss of many animal habitats."}, {"w": "Forest", "ipa": "/ˈfɔːrst/", "m": "Rùng", "ex": "Many animals live in the forest."}, {"w": "Wildfire", "ipa": "/ˈwaɪldfaɪər/", "m": "Cháy rừng", "ex": "A long dry season can lead to wildfires in the forest."}, {"w": "Endangered species", "ipa": "/ɪn 'deɪndʒərd 'spiːʃiːz/", "m": "Loài có nguy cơ tuyệt chúng", "ex": "The panda is an endangered species that needs protection."}, {"w": "Pollute", "ipa": "/pəˈluːt/", "m": "Gây ô nhiễm", "ex": "Factories that pollute the river will be fined."}, {"w": "Environmental", "ipa": "/ɪnˌvaɪrən 'mentl/", "m": "(Thuộc về) môi trường", "ex": "Many companies are looking for environmental solutions to problems."}, {"w": "Eco-friendly", "ipa": "/ˌiːkou 'frendli/", "m": "Thân thiện với môi trường", "ex": "We use eco-friendly bags instead of plastic ones."}, {"w": "Climate", "ipa": "/ˈklaɪmət/", "m": "Khí hậu", "ex": "The climate in this region is warm and humid."}, {"w": "Flood", "ipa": "/flʌd/", "m": "Lũ lụt; ngập lụt", "ex": "The flood damaged many homes near the river."}, {"w": "Drought", "ipa": "/draʊt/", "m": "Hạn hán", "ex": "The crops failed because of the long drought."}, {"w": "Earthquake", "ipa": "/ˈɜːrθkweɪk/", "m": "Động đất", "ex": "The city built stronger buildings to withstand earthquakes."}]}, {"name": "Xã hội (Society)", "words": [{"w": "Society", "ipa": "/səˈsaɪəti/", "m": "Xã hội", "ex": "Education is important for the progress of society."}, {"w": "Social", "ipa": "/ˈsouʃəl/", "m": "Thuộc về xã hội; có tính xã hội", "ex": "Humans are social beings who need to communicate."}, {"w": "Community", "ipa": "/kəˈmjuːnəti/", "m": "Cộng đồng", "ex": "Our community organized a clean-up of the local park."}, {"w": "Culture", "ipa": "/ˈkʌltʃər/", "m": "Văn hóa", "ex": "Music and food are important parts of our culture."}, {"w": "Custom", "ipa": "/ˈkʌstəm/", "m": "Phong tục, tập quán", "ex": "It is a custom in my country to visit family during the New Year."}, {"w": "Citizen", "ipa": "/ˈsɪtɪzn/", "m": "Công dân", "ex": "Every citizen should follow the law."}, {"w": "Government", "ipa": "/ˈɡʌvərnment/", "m": "Chính phủ; sự cai trị", "ex": "The government passed a new law to improve education."}, {"w": "Law", "ipa": "/lɔː/", "m": "Pháp luật; luật (quy định)", "ex": "Stealing is against the law."}, {"w": "Crime", "ipa": "/kraɪm/", "m": "Tôi phạm; tôi ác", "ex": "The crime rate in this city has decreased in recent years."}, {"w": "Police", "ipa": "/pəˈliːs/", "m": "Cảnh sát (lực lượng)", "ex": "The police responded quickly to the call for help."}, {"w": "Equality", "ipa": "/iˈkwɒləti/", "m": "Sự bình đẳng", "ex": "They fight for equality between men and women."}, {"w": "Discrimination", "ipa": "/dɪˌskrɪmɪˈneɪʃn/", "m": "Sự phân biệt đối xử", "ex": "We should treat everyone fairly and avoid discrimination."}, {"w": "Poverty", "ipa": "/ˈpɒvərti/", "m": "Cảnh nghèo nàn, sự nghèo đói", "ex": "The charity works to help families living in poverty."}, {"w": "Unemployment", "ipa": "/ˌʌnɪmˈplɔɪmənt/", "m": "Tình trạng thất nghiệp; nạn thất nghiệp", "ex": "Unemployment rose when the factory closed down."}, {"w": "Homeless", "ipa": "/ˈhoumləs/", "m": "Vô gia cư (không có nhà ở)", "ex": "The city opened a new shelter for homeless people."}, {"w": "Homelessness", "ipa": "/ˈhoumləsnəs/", "m": "Tình trạng vô gia cư", "ex": "The government has programs to reducehomelessness in the city."}, {"w": "Charity", "ipa": "/ˈtʃærəti/", "m": "Hoạt động từ thiện; tổ chức từ thiện", "ex": "She donates money to charity to help the poor."}, {"w": "Volunteer", "ipa": "/ˌvɒlənˈtɪər/", "m": "Tình nguyện viên; tình nguyện", "ex": "He volunteers at a local food bank on weekends."}, {"w": "Public transport", "ipa": "/ˌpʌblɪkˈtrænspɔːrt/", "m": "Giao thông công cộng", "ex": "Many people use public transport like buses and trains to go to work."}, {"w": "Traffic jam", "ipa": "/ˈtræfɪkdʒæm/", "m": "Nạn kẹt xe, tắc đường", "ex": "I was late to work because of a traffic jam in the city center."}, {"w": "Social media", "ipa": "/ˌsəʊʃlˈmiːdiə/", "m": "Mạng xã hội (như Facebook, Twitter)", "ex": "Social media allows us to connect with friends instantly."}, {"w": "Urban", "ipa": "/ˈɜːrbən/", "m": "Thuộc thành thị, đô thị", "ex": "Traffic and noise are common urban problems."}, {"w": "Rural", "ipa": "/ˈruərəl/", "m": "Thuộc nông thôn", "ex": "She grew up in a rural area surrounded by farms."}, {"w": "Festival", "ipa": "/ˈfestɪvl/", "m": "Lễ hội", "ex": "Our town has a big music festival every summer."}, {"w": "Population", "ipa": "/ˌpɒpjuˈleɪʃn/", "m": "Dân số", "ex": "The population of the city has grown rapidly."}, {"w": "Public (adj)", "ipa": "/ˈpʌblɪk/", "m": "Công cộng, chung", "ex": "Smoking is not allowed in public places like hospitals and schools."}, {"w": "Public (noun)", "ipa": "/ˈpʌblɪk/", "m": "Công chúng, người dân", "ex": "The park is open to the public until 9 PM."}, {"w": "Media", "ipa": "/ˈmiːdiə/", "m": "Truyền thông đạichúng (báo, đài, TV...)", "ex": "The news media reported theelection results to the public."}, {"w": "News", "ipa": "/nu:z/", "m": "Tin tức; bản tin thời sự", "ex": "I watch the news every evening to stay informed."}, {"w": "Politics", "ipa": "/ˈpɒlətɪks/", "m": "Chính trị", "ex": "He is not very interested in politics."}, {"w": "Economy", "ipa": "/ɪˈkɒnəmi/", "m": "Nền kinh tế", "ex": "Tourism is important for the economy of this country."}, {"w": "Freedom", "ipa": "/ˈfriːdəm/", "m": "Sự tự do", "ex": "In a free society, people have the freedom to express their opinions."}, {"w": "Peace", "ipa": "/pi:s/", "m": "Hòa bình, sự yên bình", "ex": "The two countries signed an agreement to live in peace."}, {"w": "Human rights", "ipa": "/ˌhjuːmənˈraɪts/", "m": "Nhân quyền, quyền con người", "ex": "Freedom of speech is an important human right."}, {"w": "Civilization", "ipa": "/ˌsɪvələˈzeɪʃn/", "m": "Nền văn minh", "ex": "The ancient civilization built pyramids and temples."}, {"w": "Teenager", "ipa": "/ˈtiːneɪdʒər/", "m": "Thanh thiếu niên (người 13-19 tuổi)", "ex": "A teenager often experiences many changes during high school."}, {"w": "Adult", "ipa": "/ˈædʌlt/", "m": "Người trường thành, người lớn", "ex": "As an adult, she lives independently and has a job."}, {"w": "Youth", "ipa": "/juːθ/", "m": "Thanh niên, tuổi trẻ", "ex": "The youth of today are very good with technology."}, {"w": "Gender", "ipa": "/ˈdʒendər/", "m": "Giới tính", "ex": "The company aims for equal opportunities regardless of gender."}, {"w": "Influence", "ipa": "/ˈɪnfluəns/", "m": "Ảnh hưởng; sự ảnh hưởng", "ex": "Parents have a strong influence on their children's values."}]}]</script>
+<script>
+const TOPIC_DATA = JSON.parse(document.getElementById('vocab-data').textContent);
+
+const ACCENTS = [
+  'var(--c-travel)',
+  'var(--c-education)',
+  'var(--c-work)',
+  'var(--c-health)',
+  'var(--c-family)',
+  'var(--c-environment)',
+  'var(--c-society)'
+];
+
+const state = {
+  topicIndex: null,
+  queue: [],       // shuffled indices into topic word list
+  pos: 0,
+  score: 0,
+  answered: false,
+  currentOptions: [], // {text, correct}
+  selected: new Set(),
+};
+
+const screenTopics = document.getElementById('screen-topics');
+const screenQuiz = document.getElementById('screen-quiz');
+const screenResults = document.getElementById('screen-results');
+const tabBox = document.getElementById('tab-box');
+const globalTally = document.getElementById('global-tally');
+
+const cardTopicTag = document.getElementById('card-topic-tag');
+const cardWord = document.getElementById('card-word');
+const cardIpa = document.getElementById('card-ipa');
+const optionsWrap = document.getElementById('options');
+const feedbackWrap = document.getElementById('feedback');
+const feedbackHeadline = document.getElementById('feedback-headline');
+const exampleText = document.getElementById('example-text');
+const btnAction = document.getElementById('btn-action');
+const progressLabel = document.getElementById('progress-label');
+const progressFill = document.getElementById('progress-fill');
+const scoreChip = document.getElementById('score-chip');
+const indexCard = document.getElementById('index-card');
+
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+
+function splitSenses(meaning){
+  return meaning.split(';').map(s=>s.trim()).filter(Boolean);
+}
+
+// ---------- BUILD TOPIC LIST ----------
+function renderTopicList(){
+  tabBox.innerHTML = '';
+  const totalWords = TOPIC_DATA.reduce((s,t)=>s+t.words.length,0);
+  globalTally.textContent = `${totalWords} từ · ${TOPIC_DATA.length} chủ đề`;
+
+  TOPIC_DATA.forEach((topic, idx)=>{
+    const btn = document.createElement('button');
+    btn.className = 'tab-item';
+    btn.style.setProperty('--accent', ACCENTS[idx % ACCENTS.length]);
+    btn.innerHTML = `
+      <span class="tab-index">${String(idx+1).padStart(2,'0')}</span>
+      <span class="tab-texts">
+        <span class="tab-name">${topic.name}</span>
+        <span class="tab-count">${topic.words.length} từ vựng</span>
+      </span>
+      <span class="tab-arrow">&rarr;</span>
+    `;
+    btn.addEventListener('click', ()=> startTopic(idx));
+    tabBox.appendChild(btn);
+  });
+}
+
+// ---------- START / NAVIGATE ----------
+function startTopic(idx){
+  state.topicIndex = idx;
+  state.queue = shuffle(TOPIC_DATA[idx].words.map((_,i)=>i));
+  state.pos = 0;
+  state.score = 0;
+  showScreen('quiz');
+  document.documentElement.style.setProperty('--topic-accent', ACCENTS[idx % ACCENTS.length]);
+  indexCard.style.setProperty('--topic-accent', ACCENTS[idx % ACCENTS.length]);
+  renderQuestion();
+}
+
+function showScreen(name){
+  screenTopics.classList.toggle('hidden', name!=='topics');
+  screenQuiz.classList.toggle('hidden', name!=='quiz');
+  screenResults.classList.toggle('hidden', name!=='results');
+}
+
+// ---------- QUESTION RENDERING ----------
+function renderQuestion(){
+  state.answered = false;
+  state.selected = new Set();
+  feedbackWrap.classList.add('hidden');
+  btnAction.textContent = 'Kiểm tra (Enter)';
+  btnAction.disabled = false;
+
+  const topic = TOPIC_DATA[state.topicIndex];
+  const wIdx = state.queue[state.pos];
+  const entry = topic.words[wIdx];
+
+  cardTopicTag.textContent = topic.name;
+  cardWord.textContent = entry.w;
+  cardIpa.textContent = entry.ipa || '';
+
+  // build correct senses
+  const senses = splitSenses(entry.m);
+  const correctCount = senses.length >= 2 ? 2 : 1;
+  const correctTexts = [...new Set(senses.slice(0, correctCount))];
+
+  // distractor pool: first sense of every OTHER word in this topic
+  const pool = [];
+  topic.words.forEach((other, i)=>{
+    if(i === wIdx) return;
+    const otherSenses = splitSenses(other.m);
+    if(otherSenses[0] && !correctTexts.includes(otherSenses[0])){
+      pool.push(otherSenses[0]);
+    }
+  });
+  const uniquePool = [...new Set(pool)];
+  const distractorsNeeded = 4 - correctTexts.length;
+  const distractors = shuffle(uniquePool).slice(0, distractorsNeeded);
+
+  let options = [
+    ...correctTexts.map(t=>({text:t, correct:true})),
+    ...distractors.map(t=>({text:t, correct:false}))
+  ];
+  options = shuffle(options);
+  state.currentOptions = options;
+  state.currentEntry = entry;
+
+  optionsWrap.innerHTML = '';
+  options.forEach((opt, i)=>{
+    const el = document.createElement('button');
+    el.className = 'option';
+    el.type = 'button';
+    el.innerHTML = `<span class="option-key">${i+1}</span><span class="option-text">${opt.text}</span>`;
+    el.addEventListener('click', ()=> toggleOption(i));
+    optionsWrap.appendChild(el);
+  });
+
+  updateProgress();
+  updateScoreChip();
+}
+
+function toggleOption(i){
+  if(state.answered) return;
+  if(state.selected.has(i)) state.selected.delete(i);
+  else state.selected.add(i);
+  refreshOptionVisuals();
+}
+
+function refreshOptionVisuals(){
+  const els = optionsWrap.querySelectorAll('.option');
+  els.forEach((el,i)=>{
+    el.classList.toggle('selected', state.selected.has(i));
+  });
+}
+
+function highlightWordInExample(word, example){
+  const base = word.replace(/\s*\([^)]*\)/g,'').trim();
+  const firstToken = base.split(/\s+/)[0];
+  if(!firstToken) return example;
+  const re = new RegExp('('+firstToken.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')', 'i');
+  return example.replace(re, '<mark>$1</mark>');
+}
+
+// ---------- ANSWER / NEXT ----------
+function handlePrimaryAction(){
+  if(!state.answered){
+    checkAnswer();
+  } else {
+    goNext();
+  }
+}
+
+function checkAnswer(){
+  state.answered = true;
+  const options = state.currentOptions;
+  const correctIdxs = new Set(options.map((o,i)=>o.correct?i:null).filter(v=>v!==null));
+
+  let exactMatch = correctIdxs.size === state.selected.size &&
+    [...correctIdxs].every(i=>state.selected.has(i));
+
+  const els = optionsWrap.querySelectorAll('.option');
+  els.forEach((el,i)=>{
+    el.classList.add('locked');
+    const isCorrect = options[i].correct;
+    const isSelected = state.selected.has(i);
+    if(isCorrect) el.classList.add('reveal-correct');
+    else if(isSelected) el.classList.add('reveal-wrong');
+  });
+
+  if(exactMatch) state.score++;
+
+  feedbackWrap.classList.remove('hidden');
+  feedbackHeadline.textContent = exactMatch ? 'Chính xác!' : 'Chưa đúng — xem nghĩa đúng ở trên.';
+  feedbackHeadline.className = 'feedback-headline ' + (exactMatch ? 'good' : 'bad');
+  exampleText.innerHTML = highlightWordInExample(state.currentEntry.w, state.currentEntry.ex);
+
+  btnAction.textContent = (state.pos === state.queue.length-1) ? 'Xem kết quả (Enter)' : 'Từ tiếp theo (Enter)';
+  updateScoreChip();
+}
+
+function goNext(){
+  if(state.pos < state.queue.length-1){
+    state.pos++;
+    renderQuestion();
+  } else {
+    showResults();
+  }
+}
+
+function updateProgress(){
+  const total = state.queue.length;
+  progressLabel.textContent = `Thẻ ${state.pos+1} / ${total}`;
+  progressFill.style.width = `${(state.pos/total)*100}%`;
+}
+function updateScoreChip(){
+  scoreChip.textContent = `${state.score} / ${state.pos + (state.answered?1:0)} đúng`;
+}
+
+// ---------- RESULTS ----------
+function showResults(){
+  showScreen('results');
+  const topic = TOPIC_DATA[state.topicIndex];
+  const total = state.queue.length;
+  document.getElementById('results-topic').textContent = topic.name;
+  document.getElementById('results-score').textContent = `${state.score}/${total}`;
+  const pct = state.score/total;
+  let caption = 'Tiếp tục luyện tập nhé!';
+  if(pct === 1) caption = 'Hoàn hảo! Bạn thuộc làu chủ đề này.';
+  else if(pct >= 0.8) caption = 'Rất tốt! Chỉ còn vài từ cần ôn lại.';
+  else if(pct >= 0.5) caption = 'Khá ổn — ôn lại một lượt nữa nhé.';
+  document.getElementById('results-caption').textContent = caption;
+}
+
+// ---------- EVENTS ----------
+document.getElementById('btn-back').addEventListener('click', ()=> showScreen('topics'));
+document.getElementById('btn-choose-other').addEventListener('click', ()=> showScreen('topics'));
+document.getElementById('btn-retry').addEventListener('click', ()=> startTopic(state.topicIndex));
+btnAction.addEventListener('click', handlePrimaryAction);
+
+document.addEventListener('keydown', (e)=>{
+  if(!screenQuiz.classList.contains('hidden')){
+    if(e.key === 'Enter'){
+      e.preventDefault();
+      handlePrimaryAction();
+    } else if(!state.answered && ['1','2','3','4'].includes(e.key)){
+      const i = parseInt(e.key,10)-1;
+      if(i < state.currentOptions.length) toggleOption(i);
+    }
+  }
+});
+
+renderTopicList();
+showScreen('topics');
+
+</script>
+</body>
+</html>
